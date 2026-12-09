@@ -11,5 +11,10 @@ __pycache__/
 /report.csv
 /tam/
 /out/
-/local/
 tu_cham_*.csv
+/local/*
+!/local/tu_cham_2A202603036.csv
+!/local/tu_cham_2A202603078.csv
+!/local/tu_cham_2A202603162.csv
+!/local/tu_cham_2A202603195.csv
+!/local/tu_cham_2A202603218.csv
