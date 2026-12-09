@@ -1,7 +1,7 @@
-nhom_ky_nang,buoi,diem_1_den_3,bang_chung (1 câu),viec_cu_the_truoc_Day24
-"Thu thập (theo yêu cầu, theo lỗi model, dataset công khai)",Day 16,,,
-Synthetic & domain gap,Day 17–18,,,
-Pipeline & active learning,Day 19,,,
-Road elements & SVM,Day 20,,,
-Gán nhãn DMS & OMS,Day 21–22,,,
-"Cabin: thu, đồng ý, script QC",Day 23,,,
+﻿nhom_ky_nang,buoi,diem_1_den_3,bang_chung (1 câu),viec_cu_the_truoc_Day24
+"Thu thập (theo yêu cầu, theo lỗi model, dataset công khai)",Day 16,2,Phụ trách kiểm và hiệu chỉnh 7 ảnh GT bổ sung; kết quả chọn ảnh của nhóm ở mục 4 là 17/20 ảnh có lỗi so với ngẫu nhiên 2/20.,Kiểm chéo các ảnh GT còn bất định và bổ sung minh chứng phần việc cá nhân; giải thích vì sao tỷ lệ tìm ảnh có lỗi 85% không phải recall của YOLO và thử thêm seed để kiểm độ ổn định.
+Synthetic & domain gap,Day 17–18,2,REPORT.md Day 18 ghi cấu hình thu3 đạt AP50 thật 52.8 so với baseline real_only 42.5 và nêu giới hạn chọn cấu hình trên 24 ảnh thật.,Giải thích chênh lệch synthetic/thật và vì sao thêm mosaic làm AP50 giảm; kiểm thêm trên tập ảnh độc lập.
+Pipeline & active learning,Day 19,2,REPORT.md Day 19 ghi đã duyệt 15/15 ảnh ở mỗi vòng AL với mAP50 round2=0.801 so với baseline 0.907.,"Giải thích vì sao thêm dữ liệu chưa vượt baseline và đề xuất vòng chọn mẫu bổ sung cho truck, giữ nguyên test."
+Road elements & SVM,Day 20,2,"Báo cáo phamtronghien-report.md Day 11 có 20 ảnh road và 221 shape; đây là bằng chứng phần road, chưa có kết quả SVM Day 20 để xác nhận phần còn lại.",Ôn đặc trưng đầu vào và chia tập SVM; bổ sung confusion matrix hoặc kết quả bài Day 20 trước khi chốt điểm.
+Gán nhãn DMS & OMS,Day 21–22,2,"Báo cáo cá nhân Day 22 ghi phụ trách OMS wa06–wa10 và pose wa08/09/13/20, có ca wa09 giữ UNCERTAIN_SCOPE do dưới 6 điểm Visible.","Giải thích quy ước trái/phải theo ảnh và phân biệt Visible, Occluded, Outside; đối chiếu thêm một ca DMS với video."
+"Cabin: thu, đồng ý, script QC",Day 23,2,src/kiem_cabin.py có 7 TODO tích hợp với hỗ trợ AI; ket-qua/prompt_ai.md ghi 5 ca gaze sai sinh 5 cờ và 5 ca đúng sinh 0 cờ.,"Tự giải thích từng TODO, chạy lại kiểm thử và đối chiếu report với issue list; phân biệt cờ nghi vấn với lỗi đã xác nhận."
