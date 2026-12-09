@@ -65,6 +65,23 @@ class TodoTest(unittest.TestCase):
         qc.todo3_dms_su_kien_vs_frame(L)
         self.assertEqual(self.rules(), {'su_kien_vs_frame', 'chong_lan', 'gia_tri_khong_hop_le'})
 
+    def test_prompt_ai_five_invalid_and_five_valid_gaze(self):
+        cases = [('', 1), ('ROAD', 1), ('Phone', 1), ('unknown', 1), ('road|phone', 1),
+                 ('road', 0), ('mirror', 0), ('cluster', 0), ('side', 0), ('phone', 0)]
+        counts = []
+        for gaze, expected in cases:
+            with self.subTest(gaze=gaze):
+                qc.FLAGS.clear()
+                row = dict(frame='100', eye='open', mouth='closed', head='front', gaze=gaze)
+                qc.todo3_dms_su_kien_vs_frame({'frames': {'prompt_test': [row]}, 'events': {}})
+                self.assertEqual(len(qc.FLAGS), expected)
+                if expected:
+                    self.assertEqual(self.rules(), {'gia_tri_khong_hop_le'})
+                    self.assertEqual(qc.FLAGS[0]['vi_tri'], '100-100')
+                counts.append(len(qc.FLAGS))
+        self.assertEqual(sum(counts[:5]), 5)
+        self.assertEqual(sum(counts[5:]), 0)
+
     def test_event_half_coverage_and_gaps(self):
         rows = [dict(frame=str(i), eye='open', mouth='yawn' if i < 15 else 'closed',
                      gaze='road', head='front') for i in range(30)]
